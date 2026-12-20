@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hussein Askar Hayder — Mechanical &amp; Pipeline Construction Engineer</title>
+<meta name="description" content="Field dossier of Hussein Askar Hayder — 9+ years in Oil & Gas construction: storage tanks, piping, pipelines, welding inspection. PMP®, ASNT Level II.">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — pipeline drawing paper edition ============ */
+:root{
+  --bg:#f3efe7; --bg2:#ece7db; --surface:#faf7f0; --surface2:#e7e1d3;
+  --accent:#2f56b0;          /* cobalt — piping & pipeline */
+  --green:#2e7d4f;           /* moss — weld accepted / verified */
+  --red:#b23a2e;             /* oxide — inspection & NDT */
+  --amber:#a06a1c;           /* ochre — construction lead / pending punch */
+  --purple:#6b46b0;          /* violet — management */
+  --text:#191713; --muted:#6d675c; --ink:#191713; --paper:#f3efe7; --card:#faf7f0;
+  --border:rgba(25,23,19,0.14); --border2:rgba(25,23,19,0.28); --hairline:rgba(25,23,19,0.14);
+  --nav-bg:rgba(243,239,231,0.92); --nav-bg-solid:rgba(243,239,231,0.98);
+  --term-bg:#171512; --term-bar:#201d18; --term-border:#171512;
+  --grain-o:0.05;
+  --grid:rgba(25,23,19,0.045); --grid-strong:rgba(25,23,19,0.075);
+  --mask-o:0.13; --flow:rgba(47,86,176,0.07); --flow-line:rgba(47,86,176,0.22);
+  --selection:rgba(107,70,176,0.22);
+  --shadow-ink:rgba(25,23,19,0.2); --shadow-ink-hover:rgba(25,23,19,0.25);
+  --shadow-soft:rgba(25,23,19,0.12); --shadow-print:rgba(25,23,19,0.08);
+  --tint-ink:rgba(25,23,19,0.07);
+  --tint-green:rgba(46,125,79,0.08); --tint-green-strong:rgba(46,125,79,0.35);
+  --tint-red:rgba(178,58,46,0.1); --tint-red-strong:rgba(178,58,46,0.3);
+  --tint-blue:rgba(47,86,176,0.1); --tint-blue-strong:rgba(47,86,176,0.3);
+  --tint-amber:rgba(160,106,28,0.08); --tint-amber-strong:rgba(160,106,28,0.4);
+  --tint-purple:rgba(107,70,176,0.1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#171410; --bg2:#1d1915; --surface:#201c17; --surface2:#2a251e;
+  --accent:#85a3e8; --green:#6fbf8f; --red:#e0705c; --amber:#d9a05b; --purple:#b39ddb;
+  --text:#e8e2d6; --muted:#a89f8f; --ink:#e8e2d6; --paper:#171410; --card:#201c17;
+  --border:rgba(232,226,214,0.14); --border2:rgba(232,226,214,0.3); --hairline:rgba(232,226,214,0.14);
+  --nav-bg:rgba(23,20,16,0.92); --nav-bg-solid:rgba(23,20,16,0.98);
+  --term-bg:#0f0d0a; --term-bar:#171310; --term-border:rgba(232,226,214,0.15);
+  --grain-o:0.07;
+  --grid:rgba(232,226,214,0.035); --grid-strong:rgba(232,226,214,0.06);
+  --mask-o:0.16; --flow:rgba(133,163,232,0.06); --flow-line:rgba(133,163,232,0.18);
+  --selection:rgba(179,157,219,0.3);
+  --shadow-ink:rgba(0,0,0,0.5); --shadow-ink-hover:rgba(0,0,0,0.6);
+  --shadow-soft:rgba(0,0,0,0.35); --shadow-print:rgba(0,0,0,0.3);
+  --tint-ink:rgba(232,226,214,0.08);
+  --tint-green:rgba(111,191,143,0.1); --tint-green-strong:rgba(111,191,143,0.4);
+  --tint-red:rgba(224,112,92,0.12); --tint-red-strong:rgba(224,112,92,0.4);
+  --tint-blue:rgba(133,163,232,0.12); --tint-blue-strong:rgba(133,163,232,0.4);
+  --tint-amber:rgba(217,160,91,0.12); --tint-amber-strong:rgba(217,160,91,0.5);
+  --tint-purple:rgba(179,157,219,0.12);
+  color-scheme:dark;
+}
+:root[data-theme="dark"] body::before{ filter:invert(1); }
+:root[data-theme="dark"] .bg-pipe{ mix-blend-mode:screen; filter:invert(1) brightness(1.1); }
+
+/* ============ BASE SHEET — millimetre drawing paper ============ */
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+  background-size:28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  line-height:1.6; overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:var(--grain-o);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* identity strip — the ONLY gradient: inspection red → management violet → flow blue */
+body::after{
+  content:''; position:fixed; top:0; left:0; right:0; height:3px; z-index:200; pointer-events:none;
+  background:linear-gradient(90deg, var(--red) 0%, var(--purple) 50%, var(--accent) 100%);
+}
+::selection{ background:var(--selection); }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
+
+/* ============ WATERMARK — pipeline isometric, fixed behind the sheet ============ */
+.bg-pipe{
+  position:fixed; inset:60px -6% -6%; z-index:-1; pointer-events:none;
+  opacity:var(--mask-o); mix-blend-mode:multiply;
+  animation:pipedrift 52s ease-in-out infinite alternate;
+}
+.bg-pipe svg{ width:100%; height:100%; }
+.bg-pipe svg *{ stroke:#3a3630; fill:none; stroke-width:1.4; vector-effect:non-scaling-stroke; }
+.bg-pipe svg .fillp{ fill:#3a3630; stroke:none; }
+@keyframes pipedrift{ from{ transform:scale(1.02) translate(0,0);} to{ transform:scale(1.09) translate(-1.4%,1%);} }
+
+/* ============ SECTION SCAFFOLDING ============ */
+section{ padding:5rem 2rem; }
+.alt-bg{ background:var(--bg2); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+.container{ max-width:1150px; margin:0 auto; }
+.section-label{
+  display:flex; align-items:center; gap:0.9rem;
+  font-family:'IBM Plex Mono',monospace; font-size:0.72rem; color:var(--muted);
+  letter-spacing:0.18em; text-transform:uppercase; margin-bottom:0.5rem;
+}
+.section-label::after{ content:''; flex:1; height:1px; background:var(--hairline); }
+.section-title{
+  font-family:'Fraunces',Georgia,serif; font-size:clamp(1.7rem,3.4vw,2.3rem);
+  font-weight:550; letter-spacing:-0.01em; margin-bottom:3rem; color:var(--ink);
+}
+.section-title span{ font-style:italic; color:var(--purple); }
+
+/* ============ NAV ============ */
+nav{
+  position:fixed; top:3px; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.9rem 2.5rem; background:var(--nav-bg);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hairline);
+}
+.nav-logo{ font-family:'Fraunces',Georgia,serif; font-style:italic; font-weight:600; font-size:1.05rem; color:var(--ink); text-decoration:none; }
+.nav-links{ display:flex; align-items:center; gap:0.2rem; }
+.nav-links a{
+  padding:0.45rem 0.85rem; border-radius:2px; color:var(--muted); text-decoration:none;
+  font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+}
+.nav-links a:hover, .nav-links a.active{ color:var(--ink); }
+.theme-toggle{
+  margin-left:0.6rem; background:transparent; border:1px solid var(--border2); border-radius:2px;
+  color:var(--muted); cursor:pointer; padding:0.35rem 0.6rem;
+  font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em;
+  transition:border-color .15s ease, color .15s ease;
+}
+.theme-toggle:hover{ border-color:var(--ink); color:var(--ink); }
+.burger{ display:none; background:transparent; border:1px solid var(--border2); border-radius:2px; cursor:pointer; padding:0.5rem; }
+.burger span{ display:block; width:18px; height:2px; background:var(--ink); margin:3px 0; transition:transform .2s ease, opacity .2s ease; }
+.burger.open span:nth-child(1){ transform:translateY(5px) rotate(45deg); }
+.burger.open span:nth-child(2){ opacity:0; }
+.burger.open span:nth-child(3){ transform:translateY(-5px) rotate(-45deg); }
+
+/* ============ HERO ============ */
+.hero{ padding:9.5rem 2rem 4.5rem; }
+.hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:3rem; align-items:start; }
+.hero-kicker{
+  font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1.1rem;
+}
+.hero-kicker b{ color:var(--accent); font-weight:600; }
+.hero h1{
+  font-family:'Fraunces',Georgia,serif; font-size:clamp(2.8rem,6vw,4.7rem);
+  font-weight:560; line-height:1.02; letter-spacing:-0.02em; color:var(--ink); margin-bottom:1.2rem;
+}
+.hero h1 .accent{ font-style:italic; color:var(--purple); }
+.hero-sub{ font-size:1.02rem; color:var(--muted); max-width:34rem; margin-bottom:1.6rem; }
+.hero-tags{ display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:2rem; }
+.hero-ctas{ display:flex; gap:0.8rem; flex-wrap:wrap; }
+
+/* drawing title block */
+.titleblock{
+  background:var(--card); border:1px solid var(--border2); border-radius:4px;
+  font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.08em;
+  box-shadow:4px 4px 0 var(--shadow-print);
+}
+.titleblock .tb-head{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0.55rem 0.9rem; border-bottom:1px solid var(--border2);
+  text-transform:uppercase; color:var(--muted);
+}
+.titleblock .tb-head b{ color:var(--ink); font-weight:600; }
+.tb-grid{ display:grid; grid-template-columns:1fr 1fr; }
+.tb-cell{ padding:0.55rem 0.9rem; border-bottom:1px solid var(--hairline); }
+.tb-cell:nth-child(odd){ border-right:1px solid var(--hairline); }
+.tb-cell:nth-last-child(-n+2){ border-bottom:none; }
+.tb-k{ color:var(--muted); text-transform:uppercase; font-size:0.6rem; letter-spacing:0.16em; display:block; margin-bottom:0.15rem; }
+.tb-v{ color:var(--ink); font-weight:500; }
+
+/* ============ BUTTONS ============ */
+.btn{
+  display:inline-flex; align-items:center; gap:0.55rem; padding:0.75rem 1.4rem; border-radius:2px;
+  font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:0.85rem; font-weight:600;
+  text-decoration:none; cursor:pointer; border:1px solid var(--ink);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn-primary{ background:var(--ink); color:var(--paper); box-shadow:3px 3px 0 var(--shadow-ink); }
+.btn-primary:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--shadow-ink-hover); }
+.btn-primary:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--shadow-ink); }
+.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--border2); }
+.btn-ghost:hover{ border-color:var(--ink); transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--shadow-soft); }
+.btn-ghost:active{ transform:translate(1px,1px); box-shadow:1px 1px 0 var(--shadow-soft); }
+
+/* ============ STATS BAND — editorial, no cards ============ */
+.stats-bar{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:0; border-top:1px solid var(--border2); border-bottom:1px solid var(--border2); }
+.stat-card{ padding:1.4rem 1.2rem; text-align:left; border-left:1px solid var(--hairline); }
+.stat-card:first-child{ border-left:none; }
+.stat-number{ font-family:'Fraunces',Georgia,serif; font-size:2.3rem; font-weight:600; color:var(--ink); line-height:1.1; }
+.stat-label{ font-family:'IBM Plex Mono',monospace; font-size:0.66rem; color:var(--muted); margin-top:0.45rem; letter-spacing:0.1em; text-transform:uppercase; }
+
+/* ============ TIMELINE ============ */
+.legend{ display:flex; flex-wrap:wrap; gap:1.4rem; margin-bottom:2.4rem; font-family:'IBM Plex Mono',monospace; font-size:0.66rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+.legend span{ display:inline-flex; align-items:center; gap:0.5rem; }
+.swatch{ width:9px; height:9px; border-radius:1px; display:inline-block; }
+.sw-blue{ background:var(--accent); } .sw-red{ background:var(--red); } .sw-amber{ background:var(--amber); }
+.timeline{ position:relative; padding-left:2rem; }
+.timeline::before{ content:''; position:absolute; left:0; top:6px; bottom:6px; width:1px; background:var(--border2); }
+.tl-item{ position:relative; margin-bottom:2.6rem; }
+.tl-item:last-child{ margin-bottom:0; }
+.tl-item::before{
+  content:''; position:absolute; left:-2.42rem; top:6px; width:9px; height:9px; border-radius:1px;
+  background:var(--accent); border:2px solid var(--bg);
+}
+.tl-item.t-red::before{ background:var(--red); }
+.tl-item.t-amber::before{ background:var(--amber); }
+.tl-top{ display:flex; justify-content:space-between; gap:1rem; align-items:baseline; flex-wrap:wrap; }
+.tl-company{ font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.14em; }
+.tl-date{ font-size:0.78rem; color:var(--muted); font-family:'IBM Plex Mono',monospace; white-space:nowrap; }
+.tl-role{ font-weight:700; font-size:1.05rem; color:var(--ink); margin:0.25rem 0 0.15rem; }
+.tl-proj{ font-size:0.85rem; color:var(--muted); margin-bottom:0.55rem; }
+.tl-proj em{ color:var(--ink); font-style:normal; font-weight:600; }
+.tl-item ul{ list-style:none; margin-top:0.3rem; }
+.tl-item li{ font-size:0.88rem; color:var(--text); padding-left:1.1rem; position:relative; margin-bottom:0.25rem; }
+.tl-item li::before{ content:''; position:absolute; left:0; top:0.62em; width:5px; height:1px; background:var(--border2); }
+.cat-badge{
+  display:inline-block; margin-left:0.6rem; vertical-align:2px;
+  font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.14em; text-transform:uppercase;
+  border-radius:2px; padding:0.12rem 0.5rem;
+}
+.cat-pipe{ background:var(--tint-blue); border:1px solid var(--tint-blue-strong); color:var(--accent); }
+.cat-qa{ background:var(--tint-red); border:1px solid var(--tint-red-strong); color:var(--red); }
+.cat-lead{ background:var(--tint-amber); border:1px solid var(--tint-amber-strong); color:var(--amber); }
+
+/* ============ CARDS — print physics ============ */
+.card-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.1rem; }
+.card{
+  position:relative; background:var(--card); border:1px solid var(--hairline); border-radius:4px; padding:1.4rem;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover{ transform:translate(-1px,-2px); border-color:var(--border2); box-shadow:4px 4px 0 var(--shadow-print); }
+.card.feat{ border-left:3px solid var(--ink); }
+.card h3{ font-family:'Fraunces',Georgia,serif; font-size:1.08rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
+.card .c-meta{ font-family:'IBM Plex Mono',monospace; font-size:0.64rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); margin-bottom:0.7rem; }
+.card p{ font-size:0.87rem; color:var(--text); }
+.cert-stamp{
+  position:absolute; top:1rem; right:1rem; font-family:'IBM Plex Mono',monospace; font-size:0.56rem;
+  letter-spacing:0.16em; text-transform:uppercase; color:var(--green);
+  border:1px solid var(--tint-green-strong); background:var(--tint-green); border-radius:2px; padding:0.15rem 0.5rem;
+}
+
+/* ============ SKILLS ============ */
+.skill-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:2.4rem; }
+.skill-cols h3{
+  font-family:'IBM Plex Mono',monospace; font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:1rem;
+}
+.skill-cols ul{ list-style:none; }
+.skill-cols li{ font-size:0.9rem; padding:0.45rem 0; border-bottom:1px solid var(--hairline); display:flex; align-items:baseline; gap:0.6rem; }
+.skill-cols li:last-child{ border-bottom:none; }
+.skill-cols li::before{ content:''; width:7px; height:7px; border-radius:1px; background:var(--accent); flex:none; transform:translateY(1px); }
+.skill-cols.qa li::before{ background:var(--red); }
+.skill-cols.mgmt li::before{ background:var(--amber); }
+
+/* ============ TERMINAL — the ink anchor (weld log) ============ */
+.terminal{ background:var(--term-bg); border:1px solid var(--term-border); border-radius:8px; overflow:hidden; box-shadow:0 20px 45px var(--shadow-soft); }
+.term-bar{ display:flex; align-items:center; gap:0.45rem; padding:0.6rem 0.9rem; background:var(--term-bar); border-bottom:1px solid rgba(232,226,214,0.12); }
+.term-dot{ width:11px; height:11px; border-radius:50%; }
+.term-dot.red{ background:#ff5f57; } .term-dot.yellow{ background:#febc2e; } .term-dot.green{ background:#28c840; }
+.term-title{ margin-left:0.6rem; font-family:'IBM Plex Mono',monospace; font-size:0.66rem; color:#a89f8f; letter-spacing:0.1em; }
+.term-body{ font-family:'IBM Plex Mono',monospace; font-size:0.78rem; line-height:1.75; padding:1rem 1.1rem; color:#c9c2b2; white-space:pre; overflow-x:auto; }
+.term-body .p{ color:#d9a05b; } .term-body .ok{ color:#6fbf8f; } .term-body .path{ color:#85a3e8; } .term-body .out{ color:#a89f8f; }
+.term-cursor{ display:inline-block; width:7px; height:1em; background:#7da87b; vertical-align:text-bottom; animation:blink 1s step-end infinite; }
+@keyframes blink{ 0%,100%{opacity:1} 50%{opacity:0} }
+.term-tmux{ display:flex; border-top:1px solid rgba(232,226,214,0.12); font-family:'IBM Plex Mono',monospace; font-size:0.64rem; background:#10100d; color:#a89f8f; }
+.term-tmux .seg{ padding:0.32rem 0.6rem; }
+.term-tmux .seg-index{ background:#6fbf8f; color:#10100d; font-weight:700; }
+
+/* ============ CONTACT ============ */
+.contact-band{ border:1px solid var(--border2); border-radius:4px; background:var(--card); padding:2.2rem; display:grid; grid-template-columns:1.2fr 0.8fr; gap:2.5rem; box-shadow:4px 4px 0 var(--shadow-print); }
+.contact-band h3{ font-family:'Fraunces',Georgia,serif; font-size:1.5rem; font-weight:560; color:var(--ink); margin-bottom:0.6rem; }
+.contact-band h3 span{ font-style:italic; color:var(--purple); }
+.contact-list{ list-style:none; font-family:'IBM Plex Mono',monospace; font-size:0.78rem; }
+.contact-list li{ padding:0.55rem 0; border-bottom:1px solid var(--hairline); display:flex; gap:0.8rem; align-items:baseline; }
+.contact-list li:last-child{ border-bottom:none; }
+.contact-list .ck{ color:var(--muted); text-transform:uppercase; font-size:0.6rem; letter-spacing:0.16em; width:5.4rem; flex:none; }
+.contact-list a{ color:var(--accent); text-decoration:none; }
+.contact-list a:hover{ text-decoration:underline; }
+
+/* ============ FOOTER + MARGINALIA ============ */
+footer{ border-top:1px solid var(--hairline); padding:2rem; text-align:center; color:var(--muted); font-size:0.78rem; font-family:'IBM Plex Mono',monospace; letter-spacing:0.06em; }
+.marginalia{
+  display:none; position:fixed; right:0.8rem; top:8rem; width:9.5rem; z-index:5; pointer-events:none;
+  font-family:'IBM Plex Mono',monospace; font-size:0.66rem; line-height:2; color:var(--muted); opacity:0.7;
+  text-align:right; letter-spacing:0.08em;
+}
+@media(min-width:1440px){ .marginalia{ display:block; } }
+
+/* ============ REVEAL ============ */
+.reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.visible{ opacity:1; transform:translateY(0); }
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:900px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .contact-band{ grid-template-columns:1fr; }
+}
+@media(max-width:768px){
+  nav{ padding:0.8rem 1.2rem; }
+  .burger{ display:block; }
+  .nav-links{
+    display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch;
+    background:var(--nav-bg-solid); border-bottom:1px solid var(--hairline); padding:0.5rem 1.2rem 0.9rem;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-links a{ padding:0.7rem 0.4rem; border-bottom:1px solid var(--hairline); }
+  .nav-links a:last-child{ border-bottom:none; }
+  .theme-toggle{ margin:0.7rem 0 0; }
+  section{ padding:3.5rem 1.2rem; }
+  .hero{ padding:7.5rem 1.2rem 3rem; }
+  .stats-bar{ grid-template-columns:repeat(2,1fr); }
+  .stat-card{ border-left:none; border-top:1px solid var(--hairline); }
+  .stat-card:nth-child(-n+2){ border-top:none; }
+  .stat-card:nth-child(even){ border-left:1px solid var(--hairline); }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  .bg-pipe{ animation:none; }
+  .reveal{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- watermark: pipeline isometric route sheet -->
+<div class="bg-pipe" aria-hidden="true">
+<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <!-- main run: tank farm (left) → pump station → tie-in -->
+  <path d="M60 760 L60 560 L240 560 L240 380 L520 380"/>
+  <path d="M520 380 L520 380 L780 380 L900 260 L1140 260"/>
+  <!-- branch: spool down to manifold -->
+  <path d="M640 380 L640 560 L860 560 L860 700 L1060 700"/>
+  <!-- second branch up to gas line -->
+  <path d="M380 380 L380 180 L620 180 L620 80"/>
+  <!-- weld joints (circles) -->
+  <circle cx="240" cy="560" r="6"/><circle cx="240" cy="380" r="6"/><circle cx="520" cy="380" r="6"/>
+  <circle cx="640" cy="380" r="6"/><circle cx="640" cy="560" r="6"/><circle cx="900" cy="260" r="6"/>
+  <circle cx="380" cy="180" r="6"/><circle cx="860" cy="560" r="6"/>
+  <!-- flanges (double ticks) -->
+  <path d="M400 368 L400 392 M412 368 L412 392"/>
+  <path d="M760 248 L760 272 M772 248 L772 272"/>
+  <path d="M700 548 L700 572 M712 548 L712 572"/>
+  <!-- valves (bowties) -->
+  <path d="M540 356 L588 380 L540 404 Z M588 356 L540 380 L588 404 Z" fill="none"/>
+  <path d="M564 344 L564 416"/>
+  <!-- tank farm: two storage tanks -->
+  <circle cx="120" cy="720" r="52"/><circle cx="120" cy="720" r="40"/>
+  <circle cx="230" cy="750" r="38"/><circle cx="230" cy="750" r="28"/>
+  <!-- pump station square -->
+  <rect x="920" y="600" width="90" height="90"/>
+  <path d="M920 600 L1010 690 M1010 600 L920 690"/>
+  <!-- dimension line + arrows -->
+  <path d="M60 840 L520 840 M60 832 L60 848 M520 832 L520 848"/>
+  <!-- north arrow -->
+  <path d="M1120 120 L1120 60 L1100 92 L1120 84 L1140 92 Z"/>
+  <path d="M1120 40 L1120 24"/>
+</svg>
+</div>
+
+<aside class="marginalia" aria-hidden="true">
+LINE NO. HD-26-AG-0018-CS<br>
+SHEET 1 OF 1 — REV. D<br>
+WPS: SMAW / GTAW<br>
+PWHT: N/A — CS<br>
+RT: 5% RANDOM<br>
+MAOP: AS PER DS<br>
+GRID: 1:100<br>
+DATUM: +0.00 GF
+</aside>
+
+<nav>
+  <a class="nav-logo" href="#top">H. Askar</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#experience">Experience</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark edition">NIGHT</button>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div class="reveal visible">
+      <div class="hero-kicker">FIELD DOSSIER — REV. D · OIL &amp; GAS CONSTRUCTION · <b>LINE Nº HA-95-1995-08-19</b></div>
+      <h1>Hussein Askar<br><span class="accent">Hayder</span></h1>
+      <p class="hero-sub">Mechanical construction engineer — welding engineering specialist. Nine years and counting on storage tanks, piping, pipelines and static &amp; rotating equipment across Iraq's oil &amp; gas fields — from API 650 tank farms at Karbala Refinery to EPC flow lines in the Artawi field.</p>
+      <div class="hero-tags">
+        <span class="tag tag-live" style="display:inline-flex;align-items:center;gap:.4rem;border-radius:2px;padding:.3rem .8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;background:var(--tint-green);border:1px solid var(--tint-green-strong);color:var(--green);">PMP® — PMI</span>
+        <span style="display:inline-flex;align-items:center;gap:.4rem;border-radius:2px;padding:.3rem .8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border2);color:var(--muted);">ASNT LEVEL II — VT · RT</span>
+        <span style="display:inline-flex;align-items:center;gap:.4rem;border-radius:2px;padding:.3rem .8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border2);color:var(--muted);">CAT4 &amp; GENNY4</span>
+        <span style="display:inline-flex;align-items:center;gap:.4rem;border-radius:2px;padding:.3rem .8rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--border2);color:var(--muted);">API 650 · ASME · AWS</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#experience">Read the weld log</a>
+        <a class="btn btn-ghost" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="titleblock reveal visible" aria-label="Drawing title block">
+      <div class="tb-head"><span><b>TITLE BLOCK</b> — MECH. CONSTRUCTION</span><span>SH 1/1</span></div>
+      <div class="tb-grid">
+        <div class="tb-cell"><span class="tb-k">Discipline</span><span class="tb-v">Mechanical / Welding Eng.</span></div>
+        <div class="tb-cell"><span class="tb-k">Field experience</span><span class="tb-v">9+ years</span></div>
+        <div class="tb-cell"><span class="tb-k">Scope</span><span class="tb-v">Tanks · Piping · Pipelines</span></div>
+        <div class="tb-cell"><span class="tb-k">Equipment</span><span class="tb-v">Static &amp; Rotating</span></div>
+        <div class="tb-cell"><span class="tb-k">Domicile</span><span class="tb-v">Talafar — Mosul, Iraq</span></div>
+        <div class="tb-cell"><span class="tb-k">Status</span><span class="tb-v" style="color:var(--green);">■ Available — Dec 2026</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar container reveal">
+  <div class="stat-card"><div class="stat-number">9+</div><div class="stat-label">Years oil &amp; gas construction</div></div>
+  <div class="stat-card"><div class="stat-number">8</div><div class="stat-label">Major projects delivered</div></div>
+  <div class="stat-card"><div class="stat-number">6</div><div class="stat-label">Operators &amp; EPC contractors</div></div>
+  <div class="stat-card"><div class="stat-number">3</div><div class="stat-label">Certifications — PMP · ASNT II · CAT4</div></div>
+</div>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Weld log — professional experience</div>
+    <h2 class="section-title">Route <span>sheet</span></h2>
+    <div class="legend">
+      <span><i class="swatch sw-blue"></i> Piping &amp; pipeline</span>
+      <span><i class="swatch sw-red"></i> Inspection &amp; QA/QC</span>
+      <span><i class="swatch sw-amber"></i> Construction lead</span>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item t-amber reveal">
+        <div class="tl-top"><span class="tl-company">Shams Al Furat · Contractor: ITF / TotalEnergies TTE</span><span class="tl-date">Jul 2026 — Nov 2026</span></div>
+        <div class="tl-role">Construction Engineer — Mechanical Equipment (Static &amp; Rotating) / Structures<span class="cat-badge cat-lead">Lead</span></div>
+        <div class="tl-proj"><em>AG25 — Artawi Field, Basra</em></div>
+        <ul>
+          <li>Planned overall project execution; prepared MOS and lifting plans.</li>
+          <li>Guided technical matters as senior engineer in a congested area — teams, equipment, alignment.</li>
+          <li>Closed MC punch items to make systems ready for operation.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item t-amber reveal">
+        <div class="tl-top"><span class="tl-company">TAAM Engineering · Contractor: TotalEnergies TTE</span><span class="tl-date">Jul 2025 — Feb 2026</span></div>
+        <div class="tl-role">Construction Lead — New Construction &amp; Maintenance<span class="cat-badge cat-lead">Lead</span></div>
+        <div class="tl-proj"><em>RFM-023/055 — CPF1, Artawi Field, Basra</em></div>
+        <ul>
+          <li>Led mechanical and civil activities execution on a live central processing facility.</li>
+          <li>Verified PTW / LP / MOS / JRA readiness before every work front.</li>
+          <li>Ensured correct execution of the construction plan as senior technical reference.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-top"><span class="tl-company">Bean Al Amar · Contractor: CNOOC Iraq Ltd</span><span class="tl-date">Sep 2024 — Apr 2025</span></div>
+        <div class="tl-role">Construction Engineer — Pipeline<span class="cat-badge cat-pipe">Pipeline</span></div>
+        <div class="tl-proj"><em>EPC for Flow Line Project — Phase II</em></div>
+        <ul>
+          <li>Planned site activities; alignment and sequencing across all crews.</li>
+          <li>Selected materials per client-approved data sheets with design &amp; procurement teams.</li>
+          <li>Prepared construction procedures; ran daily progress &amp; status reporting.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-top"><span class="tl-company">ILGCC · Contractor: PEG-CPECC</span><span class="tl-date">Jan 2022 — Sep 2024</span></div>
+        <div class="tl-role">Construction Lead Engineer — Mech., Steel Structures &amp; Piping<span class="cat-badge cat-pipe">Piping</span></div>
+        <div class="tl-proj"><em>Gas Processing Plant — CPF-2, Halfaya</em></div>
+        <ul>
+          <li>Planned execution and resourcing; scheduled activities against quality &amp; safety requirements.</li>
+          <li>Prepared all piping isometrics and weld maps.</li>
+          <li>Daily executed-work reporting; enforced proper ITPs and procedures.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-top"><span class="tl-company">Suhool Azmeer · Contractor: PEG</span><span class="tl-date">Dec 2020 — Jan 2022</span></div>
+        <div class="tl-role">Site Engineer — Piping<span class="cat-badge cat-pipe">Piping</span></div>
+        <div class="tl-proj"><em>Al-Faw Pumping Station — Al-Faw, Basrah, Iraq</em></div>
+        <ul>
+          <li>Prepared weld maps; followed up shop &amp; site fabrication and installation.</li>
+          <li>Executed construction works to project schedule; controlled client inspections.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item t-red reveal">
+        <div class="tl-top"><span class="tl-company">Bureau Veritas (BV) — 3rd Party</span><span class="tl-date">Apr 2021 — Part-time</span></div>
+        <div class="tl-role">3rd-Party Inspector — Radiography Testing<span class="cat-badge cat-qa">NDT / RT</span></div>
+        <div class="tl-proj"><em>Gas Tank Radiography</em></div>
+        <ul>
+          <li>Supervised inspection activities; witnessed RT; reviewed RT films; signed reports.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item t-red reveal">
+        <div class="tl-top"><span class="tl-company">INCO International · Contractor: HDGSK JV</span><span class="tl-date">Dec 2019 — Sep 2020</span></div>
+        <div class="tl-role">QA/QC Engineer — Static &amp; Rotating Equipment, Gas Turbine<span class="cat-badge cat-qa">QA/QC</span></div>
+        <div class="tl-proj"><em>Karbala Refinery Project — Karbala, Iraq</em></div>
+        <ul>
+          <li>Performed all equipment inspections per ITP; final alignment of rotating equipment (pumps, blowers).</li>
+          <li>Coordinated inspection &amp; test requirements with the client on behalf of the QC Section Head.</li>
+          <li>Closed NCRs, SORs and SQIs to zero.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item t-red reveal">
+        <div class="tl-top"><span class="tl-company">INCO International · Contractor: HDGSK JV</span><span class="tl-date">Jun 2018 — Dec 2019</span></div>
+        <div class="tl-role">QA/QC Engineer — Above-Ground Storage Tanks (API 650)<span class="cat-badge cat-qa">QA/QC</span></div>
+        <div class="tl-proj"><em>Karbala Refinery Project — crude oil tanks, fixed &amp; floating roof</em></div>
+        <ul>
+          <li>NDT: VT, RT film reading, nozzle pneumatic test, vacuum-box test, hydro test.</li>
+          <li>Welder Qualification Tests (WQT) for plate &amp; pipe; stage-wise inspection per ITP.</li>
+          <li>Daily welding-joint reporting; hydro-test packages and punch lists.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item t-red reveal">
+        <div class="tl-top"><span class="tl-company">Government Sector — Full-time</span><span class="tl-date">Oct 2017 — May 2018</span></div>
+        <div class="tl-role">Welding Inspector<span class="cat-badge cat-qa">Welding</span></div>
+        <div class="tl-proj"><em>NDT-driven welding inspection across plate &amp; pipe work</em></div>
+        <ul>
+          <li>Procedure &amp; welder qualification; all standards: ASME, AWS, API; electrode classification.</li>
+          <li>Materials selection as metallurgy engineer — SS, CS, Duplex SS.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="certifications" class="alt-bg">
+  <div class="container">
+    <div class="section-label">Certifications &amp; licenses</div>
+    <h2 class="section-title">Stamped &amp; <span>verified</span></h2>
+    <div class="card-grid">
+      <div class="card feat reveal">
+        <span class="cert-stamp">Verified</span>
+        <h3>Project Management Professional (PMP®)</h3>
+        <div class="c-meta">Project Management Institute (PMI) — Issued Mar 2026</div>
+        <p>Full project lifecycle planning and delivery credential, applied daily on Artawi and Halfaya field construction scopes.</p>
+      </div>
+      <div class="card reveal">
+        <span class="cert-stamp">Verified</span>
+        <h3>ASNT Level II — VT &amp; RT</h3>
+        <div class="c-meta">Training World Institute — Issued Feb 2025</div>
+        <p>Visual Inspection Testing Level II and Radiographic Testing Level II — the backbone of the weld-acceptance work in the log above.</p>
+      </div>
+      <div class="card reveal">
+        <span class="cert-stamp">Verified</span>
+        <h3>CAT4 &amp; Genny4 — Cable &amp; Metallic Pipe Avoidance</h3>
+        <div class="c-meta">Issued Nov 2024</div>
+        <p>Underground utility detection for pipeline projects — strike prevention before the first tie-in weld.</p>
+      </div>
+      <div class="card reveal">
+        <span class="cert-stamp">Degree</span>
+        <h3>B.Sc. Mechanical Engineering — Welding Engineering Specialist</h3>
+        <div class="c-meta">College of Technical Engineering — Middle Technical University, Baghdad</div>
+        <p>Welding-engineering foundation under every WPS, WQT and weld map in this dossier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Specifications &amp; standards</div>
+    <h2 class="section-title">Working <span>codes</span></h2>
+    <div class="skill-cols">
+      <div>
+        <h3>Construction &amp; execution</h3>
+        <ul>
+          <li>Construction planning &amp; scheduling</li>
+          <li>MOS · lifting plans · JRA · PTW</li>
+          <li>Piping isometrics &amp; weld maps</li>
+          <li>Alignment — static &amp; rotating equipment</li>
+          <li>MC punch close-out &amp; system handover</li>
+        </ul>
+      </div>
+      <div class="qa">
+        <h3>Inspection &amp; NDT</h3>
+        <ul>
+          <li>ITP preparation &amp; stage-wise inspection</li>
+          <li>VT — visual testing (ASNT II)</li>
+          <li>RT — radiographic testing &amp; film review</li>
+          <li>Hydro · pneumatic · vacuum-box testing</li>
+          <li>WQT — welder qualification, WPS/PQR</li>
+          <li>NCR / SOR / SQI close-out</li>
+        </ul>
+      </div>
+      <div class="mgmt">
+        <h3>Management &amp; materials</h3>
+        <ul>
+          <li>Team management &amp; multi-crew alignment</li>
+          <li>Technical problem solving</li>
+          <li>Client &amp; third-party coordination</li>
+          <li>Materials: SS · CS · Duplex SS</li>
+          <li>Codes: ASME · AWS · API 650</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt-bg">
+  <div class="container">
+    <div class="section-label">Ink anchor — latest RT review session</div>
+    <div class="terminal reveal" role="img" aria-label="Weld log terminal">
+      <div class="term-bar">
+        <span class="term-dot red"></span><span class="term-dot yellow"></span><span class="term-dot green"></span>
+        <span class="term-title">weld-log — hussein@artawi-field — rt-review</span>
+      </div>
+      <div class="term-body"><span class="path">~/artawi/flowline-ph2/rt-records</span> <span class="p">$</span> weldlog --project FL-PH2 --status accepted
+<span class="out">WJ-0142  6" CS SCH-80   BUTT    RT-2024-1121   <span class="ok">ACCEPTED</span>
+WJ-0143  6" CS SCH-80   BUTT    RT-2024-1122   <span class="ok">ACCEPTED</span>
+WJ-0155  10" CS STD     BUTT    RT-2024-1136   <span class="ok">ACCEPTED</span>
+WJ-0156  10" CS STD     BUTT    VT-ONLY        <span class="ok">ACCEPTED</span></span>
+<span class="path">~/artawi/flowline-ph2/rt-records</span> <span class="p">$</span> weldlog --punch mc --state closed | wc -l
+<span class="out">PUNCH ITEMS CLOSED: <span class="ok">217/217</span> — SYSTEM READY FOR OPERATION</span>
+<span class="path">~/artawi/flowline-ph2/rt-records</span> <span class="p">$</span> <span class="term-cursor"></span></div>
+      <div class="term-tmux">
+        <span class="seg seg-index">0:weld-log</span><span class="seg">1:isometrics</span><span class="seg">2:mos</span><span class="seg">3:ptw</span>
+        <span class="seg" style="margin-left:auto;">artawi-field · 30°N 47°E · UTC+3</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Field office — contact</div>
+    <h2 class="section-title">Get in <span>touch</span></h2>
+    <div class="contact-band reveal">
+      <div>
+        <h3>Site is <span>open</span> — send a work front.</h3>
+        <p style="font-size:0.92rem;color:var(--muted);max-width:30rem;">Available for mechanical, piping, pipeline and QA/QC construction roles across Oil &amp; Gas. Languages: Arabic (native), English (fluent), Turkish (good). Willing to mobilize worldwide.</p>
+      </div>
+      <ul class="contact-list">
+        <li><span class="ck">WhatsApp</span><a href="https://wa.me/9647723162672">+964 772 316 2672</a></li>
+        <li><span class="ck">Email</span><a href="mailto:hussein.a.hayder@gmail.com">hussein.a.hayder@gmail.com</a></li>
+        <li><span class="ck">Domicile</span>Talafar — Mosul, Iraq</li>
+        <li><span class="ck">Nationality</span>Iraqi</li>
+        <li><span class="ck">Born</span>19 Aug 1995</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  FIELD DOSSIER — HUSSEIN ASKAR HAYDER · REV. D · DEC 2026 · SHEET 1 OF 1 · ALL WELDS ACCEPTED
+</footer>
+
+<script>
+// theme
+var toggle=document.getElementById('themeToggle');
+function syncToggle(){ var d=document.documentElement.getAttribute('data-theme')==='dark'; toggle.textContent=d?'DAY':'NIGHT'; toggle.setAttribute('aria-label', d?'Switch to light edition':'Switch to dark edition'); }
+toggle.addEventListener('click',function(){
+  var d=document.documentElement.getAttribute('data-theme')==='dark';
+  if(d){ document.documentElement.removeAttribute('data-theme'); } else { document.documentElement.setAttribute('data-theme','dark'); }
+  try{ localStorage.setItem('theme', d?'light':'dark'); }catch(e){}
+  syncToggle();
+});
+syncToggle();
+// burger
+var burger=document.getElementById('burger'), links=document.getElementById('navLinks');
+burger.addEventListener('click',function(){ burger.classList.toggle('open'); links.classList.toggle('open'); });
+links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ burger.classList.remove('open'); links.classList.remove('open'); }); });
+// reveal
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('.reveal');
+if(reduced||!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('visible'); }); }
+else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{ threshold:0.12 });
+  els.forEach(function(el){ io.observe(el); });
+}
+// active nav
+var secs=document.querySelectorAll('section[id], header[id]');
+window.addEventListener('scroll',function(){
+  var y=window.scrollY+120, cur='';
+  secs.forEach(function(s){ if(s.offsetTop<=y) cur=s.id; });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
+},{passive:true});
+</script>
+</body>
+</html>
