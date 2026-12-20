@@ -24,7 +24,7 @@
   --term-bg:#171512; --term-bar:#201d18; --term-border:#171512;
   --grain-o:0.05;
   --grid:rgba(25,23,19,0.045); --grid-strong:rgba(25,23,19,0.075);
-  --mask-o:0.14; --flow:rgba(47,86,176,0.07); --flow-line:rgba(47,86,176,0.22);
+  --mask-o:0.11; --flow:rgba(47,86,176,0.07); --flow-line:rgba(47,86,176,0.22);
   --selection:rgba(107,70,176,0.22);
   --shadow-ink:rgba(25,23,19,0.2); --shadow-ink-hover:rgba(25,23,19,0.25);
   --shadow-soft:rgba(25,23,19,0.12); --shadow-print:rgba(25,23,19,0.08);
@@ -45,7 +45,7 @@
   --term-bg:#0f0d0a; --term-bar:#171310; --term-border:rgba(232,226,214,0.15);
   --grain-o:0.07;
   --grid:rgba(232,226,214,0.035); --grid-strong:rgba(232,226,214,0.06);
-  --mask-o:0.28; --flow:rgba(133,163,232,0.06); --flow-line:rgba(133,163,232,0.18);
+  --mask-o:0.2; --flow:rgba(133,163,232,0.06); --flow-line:rgba(133,163,232,0.18);
   --selection:rgba(179,157,219,0.3);
   --shadow-ink:rgba(0,0,0,0.5); --shadow-ink-hover:rgba(0,0,0,0.6);
   --shadow-soft:rgba(0,0,0,0.35); --shadow-print:rgba(0,0,0,0.3);
@@ -58,7 +58,7 @@
   color-scheme:dark;
 }
 :root[data-theme="dark"] body::before{ filter:invert(1); }
-:root[data-theme="dark"] .bg-pipe{ mix-blend-mode:screen; filter:grayscale(1) invert(1) brightness(1.05); }
+:root[data-theme="dark"] .bg-pipe{ mix-blend-mode:screen; filter:brightness(0.9); }
 
 /* ============ BASE SHEET — millimetre drawing paper ============ */
 *{ margin:0; padding:0; box-sizing:border-box; }
@@ -92,7 +92,7 @@ a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-
 .bg-pipe{
   position:fixed; inset:60px -6% -6%; z-index:-1; pointer-events:none;
   background:url('assets/pipeline-site.jpg') center top / cover no-repeat;
-  opacity:var(--mask-o); filter:grayscale(1) brightness(1.5) contrast(0.92); mix-blend-mode:multiply;
+  opacity:var(--mask-o); filter:contrast(0.95); mix-blend-mode:multiply;
   animation:pipedrift 52s ease-in-out infinite alternate;
 }
 @keyframes pipedrift{ from{ transform:scale(1.02) translate(0,0);} to{ transform:scale(1.09) translate(-1.4%,1%);} }
