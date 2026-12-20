@@ -24,7 +24,7 @@
   --term-bg:#171512; --term-bar:#201d18; --term-border:#171512;
   --grain-o:0.05;
   --grid:rgba(25,23,19,0.045); --grid-strong:rgba(25,23,19,0.075);
-  --mask-o:0.13; --flow:rgba(47,86,176,0.07); --flow-line:rgba(47,86,176,0.22);
+  --mask-o:0.14; --flow:rgba(47,86,176,0.07); --flow-line:rgba(47,86,176,0.22);
   --selection:rgba(107,70,176,0.22);
   --shadow-ink:rgba(25,23,19,0.2); --shadow-ink-hover:rgba(25,23,19,0.25);
   --shadow-soft:rgba(25,23,19,0.12); --shadow-print:rgba(25,23,19,0.08);
@@ -45,7 +45,7 @@
   --term-bg:#0f0d0a; --term-bar:#171310; --term-border:rgba(232,226,214,0.15);
   --grain-o:0.07;
   --grid:rgba(232,226,214,0.035); --grid-strong:rgba(232,226,214,0.06);
-  --mask-o:0.16; --flow:rgba(133,163,232,0.06); --flow-line:rgba(133,163,232,0.18);
+  --mask-o:0.28; --flow:rgba(133,163,232,0.06); --flow-line:rgba(133,163,232,0.18);
   --selection:rgba(179,157,219,0.3);
   --shadow-ink:rgba(0,0,0,0.5); --shadow-ink-hover:rgba(0,0,0,0.6);
   --shadow-soft:rgba(0,0,0,0.35); --shadow-print:rgba(0,0,0,0.3);
@@ -58,7 +58,7 @@
   color-scheme:dark;
 }
 :root[data-theme="dark"] body::before{ filter:invert(1); }
-:root[data-theme="dark"] .bg-pipe{ mix-blend-mode:screen; filter:invert(1) brightness(1.1); }
+:root[data-theme="dark"] .bg-pipe{ mix-blend-mode:screen; filter:grayscale(1) invert(1) brightness(1.05); }
 
 /* ============ BASE SHEET — millimetre drawing paper ============ */
 *{ margin:0; padding:0; box-sizing:border-box; }
@@ -88,15 +88,13 @@ body::after{
 ::selection{ background:var(--selection); }
 a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:2px; }
 
-/* ============ WATERMARK — pipeline isometric, fixed behind the sheet ============ */
+/* ============ WATERMARK — pipeline site photo, fixed behind the sheet ============ */
 .bg-pipe{
   position:fixed; inset:60px -6% -6%; z-index:-1; pointer-events:none;
-  opacity:var(--mask-o); mix-blend-mode:multiply;
+  background:url('assets/pipeline-site.jpg') center top / cover no-repeat;
+  opacity:var(--mask-o); filter:grayscale(1) brightness(1.5) contrast(0.92); mix-blend-mode:multiply;
   animation:pipedrift 52s ease-in-out infinite alternate;
 }
-.bg-pipe svg{ width:100%; height:100%; }
-.bg-pipe svg *{ stroke:#3a3630; fill:none; stroke-width:1.4; vector-effect:non-scaling-stroke; }
-.bg-pipe svg .fillp{ fill:#3a3630; stroke:none; }
 @keyframes pipedrift{ from{ transform:scale(1.02) translate(0,0);} to{ transform:scale(1.09) translate(-1.4%,1%);} }
 
 /* ============ SECTION SCAFFOLDING ============ */
@@ -335,40 +333,8 @@ footer{ border-top:1px solid var(--hairline); padding:2rem; text-align:center; c
 </head>
 <body>
 
-<!-- watermark: pipeline isometric route sheet -->
-<div class="bg-pipe" aria-hidden="true">
-<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-  <!-- main run: tank farm (left) → pump station → tie-in -->
-  <path d="M60 760 L60 560 L240 560 L240 380 L520 380"/>
-  <path d="M520 380 L520 380 L780 380 L900 260 L1140 260"/>
-  <!-- branch: spool down to manifold -->
-  <path d="M640 380 L640 560 L860 560 L860 700 L1060 700"/>
-  <!-- second branch up to gas line -->
-  <path d="M380 380 L380 180 L620 180 L620 80"/>
-  <!-- weld joints (circles) -->
-  <circle cx="240" cy="560" r="6"/><circle cx="240" cy="380" r="6"/><circle cx="520" cy="380" r="6"/>
-  <circle cx="640" cy="380" r="6"/><circle cx="640" cy="560" r="6"/><circle cx="900" cy="260" r="6"/>
-  <circle cx="380" cy="180" r="6"/><circle cx="860" cy="560" r="6"/>
-  <!-- flanges (double ticks) -->
-  <path d="M400 368 L400 392 M412 368 L412 392"/>
-  <path d="M760 248 L760 272 M772 248 L772 272"/>
-  <path d="M700 548 L700 572 M712 548 L712 572"/>
-  <!-- valves (bowties) -->
-  <path d="M540 356 L588 380 L540 404 Z M588 356 L540 380 L588 404 Z" fill="none"/>
-  <path d="M564 344 L564 416"/>
-  <!-- tank farm: two storage tanks -->
-  <circle cx="120" cy="720" r="52"/><circle cx="120" cy="720" r="40"/>
-  <circle cx="230" cy="750" r="38"/><circle cx="230" cy="750" r="28"/>
-  <!-- pump station square -->
-  <rect x="920" y="600" width="90" height="90"/>
-  <path d="M920 600 L1010 690 M1010 600 L920 690"/>
-  <!-- dimension line + arrows -->
-  <path d="M60 840 L520 840 M60 832 L60 848 M520 832 L520 848"/>
-  <!-- north arrow -->
-  <path d="M1120 120 L1120 60 L1100 92 L1120 84 L1140 92 Z"/>
-  <path d="M1120 40 L1120 24"/>
-</svg>
-</div>
+<!-- watermark: pipeline site photo (drifts slowly) -->
+<div class="bg-pipe" aria-hidden="true"></div>
 
 <aside class="marginalia" aria-hidden="true">
 LINE NO. HD-26-AG-0018-CS<br>
